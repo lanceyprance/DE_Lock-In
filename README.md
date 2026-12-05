@@ -9,11 +9,12 @@ Start at **[TOPICS.md](TOPICS.md)** (progress tracker). Day-by-day plan to the e
 - Everything to learn by heart (there's **no formula sheet**): **[formula-sheet.md](formula-sheet.md)**
 - Confusing bits I asked about: **[questions-asked.md](questions-asked.md)**
 - Past final: **[2023](papers/2023.md)**
-- Mock finals: **[Mock 1](mock/final-1.md)** · **[Mock 2](mock/final-2.md)** · **[Mock 3](mock/final-3.md)**
+- Mock finals: **[Mock 1](mock/final-1.md)** · **[Mock 2](mock/final-2.md)** · **[Mock 3](mock/final-3.md)** · **[Mock 4](mock/final-4.md)** (the reported 5-question layout)
 
 ## The exam
 
-- **2 hours. 4 questions. Answer all. Equal marks (25 each).** 30% of the module.
+- **2 hours.** 30% of the module.
+- **Reported for this year:** 5 questions, **1 on combinational logic (such as multiplexers), the rest on sequential logic** (passed on from the lecturer by a classmate). The 2023 paper had 4 questions of 25 marks.
 - Calculator allowed. **No formula sheet.**
 - The 2023 paper was:
   - Q1: a gate circuit → function, truth table, K-map, Σm / ΠM, two-level NAND.
@@ -65,7 +66,7 @@ Start at **[TOPICS.md](TOPICS.md)** (progress tracker). Day-by-day plan to the e
 notes/       one file per topic (1–23)
 questions/   end-of-topic tests
 papers/      the 2023 final with worked answers
-mock/        three mock finals
+mock/        four mock finals
 img/NN/      snippets: sN.png = slide N of that topic's lecture. img/papers/ = 2023 figures
 site/        the practice site (index.html at the root)
 tools/       scripts that cut the snippets and check the answers and the site

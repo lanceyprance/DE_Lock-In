@@ -34,15 +34,17 @@ Tick each day off by changing `☐` to `✅`.
 | Wed 2 Dec | Fix every mark you lost in 2023. **[Mock Final 1](mock/final-1.md)**, timed. Mark it. | 3 h | ☐ |
 | Thu 3 Dec | Light (maths exam week): read the [learn-by-heart sheet](formula-sheet.md). 20 minutes of 🔁 Repetition on the site. | 1 h | ☐ |
 | Fri 4 Dec | Light: redo the 🔁 Relearn list. | 1 h | ☐ |
-| Sat 5 Dec | **MATH20290 exam.** No DE today. | | |
+| Sat 5 Dec (evening, after maths) | **Check-in done: 26 / 34.** Fixes: ripple direction (Rule 47) and frequency divider, JK excitation, the short-part lines. Then [Topic 12](notes/12-multiplexers.md) muxes (Rules 36 and 37, Part A) and **[Mock Final 4](mock/final-4.md)** timed. | 4 h | ☐ |
 
 ## Last days
 
+The exam is reported as **5 questions: 1 combinational (such as multiplexers), 4 sequential.** So the last two days are mostly sequential.
+
 | Day | Do | Time | Done |
 |---|---|---|---|
-| Sun 6 Dec | Fix Mock 1. **[Mock Final 2](mock/final-2.md)**, timed. Mark it. Then Mock Final 3 Q3 and Q4 (untimed). | 4.5 h | ☐ |
-| Mon 7 Dec | Light day: [Mock Final 3](mock/final-3.md) Q1 and Q2. Every **drawing checklist** once from memory (state diagram, ripple counter, waveforms, transition table). Read the learn-by-heart sheet. **Stop by 8 pm. Sleep.** | 2 h | ☐ |
-| **Tue 8 Dec** | **Exam.** 2 hours, 4 questions, answer all. Bring a calculator. | | |
+| Sun 6 Dec | Fix Mock 4. [Topic 11](notes/11-decoders-encoders.md) decoders (the other likely Q1). [Topic 17](notes/17-registers.md) and [Topic 18](notes/18-ring-johnson.md) end-of-topic tests. Then **[Mock Final 2](mock/final-2.md)** timed. Mark it. | 5 h | ☐ |
+| Mon 7 Dec | **[Mock Final 3](mock/final-3.md)** timed. Every **drawing checklist** once from memory (state diagram, ripple counter, waveforms, transition table). Retake the check-in. Read the learn-by-heart sheet. **Stop by 8 pm. Sleep.** | 4 h | ☐ |
+| **Tue 8 Dec** | **Exam.** 2 hours. Reported 5 questions: about 24 minutes each. Bring a calculator. | | |
 
 ---
 
@@ -54,4 +56,4 @@ Cut in this order (least exam value first):
 2. Mock Final 3.
 3. Topics 1, 3 and 5.
 
-**Never cut:** Topics 6 to 9, 13, 15, 16, 21, 22, and the 2023 paper. Those four areas were all four questions in 2023.
+**Never cut:** Topics 8, 9, 12 and 13 to 18, 21, 22, the 2023 paper and Mock 4. With 4 of 5 questions reported as sequential, Topics 13 to 18 and 21 are the paper.

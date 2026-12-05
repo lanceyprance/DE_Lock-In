@@ -611,7 +611,7 @@ async function viewHome(seq) {
   app.innerHTML = '';
   app.append(h(`<section class="hero">
     <h1>Digital Electronics practice</h1>
-    <p class="sub">EEEN20050 final · Tue 8 Dec · 2 hours · 4 questions, answer all (25 each) · no formula sheet</p>
+    <p class="sub">EEEN20050 final · Tue 8 Dec · 2 hours · reported: 5 questions, 1 combinational + 4 sequential · no formula sheet</p>
     <div class="modes">
       <a class="mode primary" href="#/drill/tutorial"><span class="ic">🎯</span><b>Exam drill</b><small>All ${tutCount} slide exercises and past-final questions, Lecture 2 → 25, then Final 2023</small></a>
       <a class="mode" href="#/repeat"><span class="ic">🔁</span><b>Repetition</b><small>${repHomeText()}</small></a>

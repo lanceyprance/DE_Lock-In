@@ -145,3 +145,40 @@ check('M3 Q3 JK', [str(sop([A, B, C], *jk_table(nxt)[0][b])) + ' / ' + str(sop([
 # Q4: Y = By + AB', z = Ay
 check('M3 Q4 rows', async_rows(lambda y, a, b: (b and y) or (a and not b)), [[0, 0, 0, 1], [0, 1, 1, 1]])
 check('M3 Q4 z rows', async_rows(lambda y, a, b: a and y), [[0, 0, 0, 0], [0, 0, 1, 1]])
+
+print('--- Mock 4 (5-question layout)')
+def mux_inputs(ms, n):
+    lab = {(0, 0): '0', (1, 1): '1', (0, 1): 'v', (1, 0): "v'"}
+    return [lab[(2 * r in ms, 2 * r + 1 in ms)] for r in range(2 ** (n - 1))]
+check('M4 Q1a 8-to-1 inputs (v = D)', mux_inputs([1, 2, 6, 7, 9, 10, 12, 13], 4), ['v', "v'", '0', '1', 'v', "v'", '1', '0'])
+check('M4 Q1b 4-to-1 inputs (v = Z)', mux_inputs([0, 3, 5, 6], 3), ["v'", 'v', 'v', "v'"])
+check('M4 Q1b is even parity', mins_of(lambda x, y, z: int((x ^ y ^ z) == 0), 3), [0, 3, 5, 6])
+cyc = {0: 3, 3: 6, 6: 5, 5: 0}
+check('M4 Q2a T', [str(sop([A, B, C], [s for s in cyc if ((s ^ cyc[s]) >> b) & 1], [1, 2, 4, 7])) for b in (2, 1, 0)], ['C', '~C', 'True'])
+t1 = lambda s: s ^ ((((s & 1)) << 2) | ((1 - (s & 1)) << 1) | 1)
+check('M4 Q2b unused before fix', [format(t1(s), '03b') for s in (1, 4, 7, 2)], ['100', '111', '010', '001'])
+fixed = dict(cyc); fixed[1] = 5
+check('M4 Q2b T after fix', [str(sop([A, B, C], [s for s in fixed if ((s ^ fixed[s]) >> b) & 1], [2, 4, 7])) for b in (2, 1, 0)], ['C', '~C', 'A | B | ~C'])
+def t2(s):
+    a, b, c = (s >> 2) & 1, (s >> 1) & 1, s & 1
+    return s ^ ((c << 2) | ((1 - c) << 1) | int(a or b or not c))
+check('M4 Q2b fixed cycle', run(t2, 0, 4), ['000', '011', '110', '101', '000'])
+check('M4 Q2b unused after fix', [format(t2(s), '03b') for s in (1, 2, 4, 7)], ['101', '001', '111', '010'])
+Q1s, Q0s = symbols('Q1 Q0')
+n3 = {(0, 0): 0, (0, 1): 1, (1, 0): 0, (1, 1): 2, (2, 0): 3, (2, 1): 2, (3, 0): 0, (3, 1): 1}
+check('M4 Q3 D1', str(sop([Q1s, Q0s, X], [s * 2 + x for (s, x), v in n3.items() if v & 2])), '(Q1 & ~Q0) | (Q0 & X & ~Q1)')
+check('M4 Q3 D0', str(sop([Q1s, Q0s, X], [s * 2 + x for (s, x), v in n3.items() if v & 1])), '(Q0 & Q1 & X) | (Q1 & ~Q0 & ~X) | (X & ~Q0 & ~Q1)')
+s, outz = 0, []
+for x in [0, 1, 1, 0, 1, 1, 0]:
+    s = n3[(s, x)]; outz.append(int(s == 3))
+check('M4 Q3 Z on 0110110', outz, [0, 0, 0, 1, 0, 0, 1])
+check('M4 Q4 rows', async_rows(lambda y, a, b: (a and not b) or (not b and not y)), [[1, 0, 0, 1], [0, 0, 0, 1]])
+check('M4 Q5a next', [f'{jk(a, b and x, not x)}{jk(b, x, a)}' for a, b, x in product([0, 1], repeat=3)], ['00', '01', '01', '11', '00', '11', '00', '10'])
+st4 = (0, 0, 0, 0); js = []
+for _ in range(9):
+    js.append(''.join(map(str, st4))); st4 = (1 - st4[3], st4[0], st4[1], st4[2])
+check('M4 Q5b Johnson', js, ['0000', '1000', '1100', '1110', '1111', '0111', '0011', '0001', '0000'])
+r = '1010'; sh = []
+for si in '011':
+    r = si + r[:-1]; sh.append(r)
+check('M4 Q5c shift', sh, ['0101', '1010', '1101'])
