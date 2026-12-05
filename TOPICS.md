@@ -1,12 +1,12 @@
 # EEEN20050 Digital Electronics: Topic Tracker (final exam)
 
-**Exam:** Tuesday 8 December. **2 hours. Reported: 5 questions, 1 on combinational logic (such as multiplexers), the rest on sequential logic.** (A classmate passed this on from the lecturer. The 2023 final, the only past paper we have, had 4 questions of 25 marks.)
+**Exam:** Tuesday 8 December. **2 hours. 5 questions: 1 on combinational logic (such as multiplexers), 4 on sequential logic** (from the lecturer). The 2023 final, the only past paper we have, had 4 questions of 25 marks, so this year's layout is new.
 
 **No formula sheet.** Calculator allowed. So everything in the "Learn by heart" lists must be learned: [all of them on one page](formula-sheet.md).
 
 **Plan:** [PLAN.md](PLAN.md) (day by day to Tue 8 Dec).
 
-**Weight** = how much it matters for the final, judged from the 2023 paper, the syllabus and the reported 5-question layout (1 combinational, 4 sequential). Only one past paper exists, so weights are a best guess. ●●● = must know · ●● = should know · ● = skim · ✗ = skip
+**Weight** = how much it matters for the final, judged from the 2023 paper, the syllabus and this year's layout (1 combinational, 4 sequential). ●●● = must know · ●● = should know · ● = skim · ✗ = skip
 
 Mark progress by changing `☐` to `✅`. (Only ticked when you say a topic is done.)
 
@@ -30,7 +30,7 @@ Mid-term material. Not in the 2023 final, but in the learning outcomes.
 
 ## Chapter 2: Boolean logic (Lectures 4 to 6)
 
-Q1 of the 2023 final (a whole question) is this chapter. With only one combinational question reported this year, K-maps (Topic 8) matter most: every sequential design uses them.
+Q1 of the 2023 final (a whole question) is this chapter. With only one combinational question this year, K-maps (Topic 8) matter most: every sequential design uses them.
 
 | # | Topic | Slides | Slide exercises and past-final Qs | Weight | Notes | Qs done |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Q1 of the 2023 final (a whole question) is this chapter. With only one combinati
 
 ## Chapter 3: Combinational circuits (Lectures 7 to 10)
 
-The lecturer reportedly named **multiplexers** as an example of this year's combinational question.
+The lecturer named **multiplexers** as an example of this year's combinational question.
 
 | # | Topic | Slides | Slide exercises and past-final Qs | Weight | Notes | Qs done |
 |---|---|---|---|---|---|---|
@@ -103,14 +103,14 @@ The real paper, with my worked answers (there are no official answers). Do it **
 
 ## Mock finals
 
-Do these **after** the 2023 paper. Mocks 1 to 3 copy the 2023 layout (4 × 25 marks). **Mock 4 copies the reported 2026 layout (5 × 20 marks): do it first if you only have time for one.**
+Do these **after** the 2023 paper. Mocks 1 to 3 copy the 2023 layout (4 × 25 marks). **Mock 4 copies this year's layout (5 questions): do it first if you only have time for one.**
 
 | Mock | Done |
 |---|---|
 | [Mock Final 1](mock/final-1.md) | ☐ |
 | [Mock Final 2](mock/final-2.md) | ☐ |
 | [Mock Final 3](mock/final-3.md) | ☐ |
-| [Mock Final 4](mock/final-4.md) (the reported 5-question layout: 1 mux question + 4 sequential, 20 marks each) | ☐ |
+| [Mock Final 4](mock/final-4.md) (this year's layout: 1 mux question + 4 sequential, 20 marks each) | ☐ |
 
 ## Skip / skim
 

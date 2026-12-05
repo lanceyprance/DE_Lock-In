@@ -1,6 +1,6 @@
 # Mock Final 4
 
-**The new layout:** a classmate says the lecturer described this year's paper as **5 questions: 1 on combinational logic (such as multiplexers), the rest on sequential logic.** This mock follows that layout. The 2023 paper had 4 questions, so treat the layout as likely, not certain.
+**This year's layout,** from the lecturer: **5 questions. 1 on combinational logic (such as multiplexers), 4 on sequential logic.** This mock follows it exactly.
 
 **2 hours. Answer all five questions, 20 marks each.** About 24 minutes per question.
 
