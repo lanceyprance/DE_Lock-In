@@ -214,6 +214,48 @@ From: §11, Topic 6 §6
 
 ---
 
+### F2018-1 (Final 2018 Q1)
+
+![Fig. 1, Final 2018](../img/papers/2018-fig1.png)
+
+(a) Obtain the logic function. (b) Give it as Σm and ΠM. (c) Simplify it and implement it with AND, OR and NOT gates. (d) Implement it with NAND or NOR gates, but not both.
+
+<details><summary>Answer</summary>
+
+**(a)** F = C(A' + B + D) + A'BC + BC'
+
+**(b)** **F = Σm(2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15) = ΠM(0, 1, 8, 9, 10)**
+
+**(c)** Rows 01 and 11 → B. Column 11 → CD. Cells 2, 3, 6, 7 → A'C. **F = B + CD + A'C**
+
+**(d)** NAND-NAND: G1 = NAND(C, D), G2 = NAND(A', C), **F = NAND(B', G1, G2)**.
+
+From: §11, Topic 6 §6, Topic 9 Rule 26
+
+</details>
+
+---
+
+### F2019-1ab (Final 2019 Q1a, Q1b)
+
+F = AB + A'C'D' + ABD' + A'B'(C' + D') + A'CD'.
+
+(a) Give F as Σm and ΠM. (b) Simplify with a K-map and implement with a minimum number of AND, OR and NOT gates.
+
+<details><summary>Answer</summary>
+
+**(a)** **F = Σm(0, 1, 2, 4, 6, 12, 13, 14, 15) = ΠM(3, 5, 7, 8, 9, 10, 11)**
+
+**(b)** Row 11 → AB. Cells 0, 2, 4, 6 → A'D'. Cells 0, 1 → A'B'C'.
+
+**F = AB + A'D' + A'B'C'**: three ANDs, one OR, NOTs for A', B', C', D'.
+
+From: Rule 21, Rule 22, Topic 7 Rule 20
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ---

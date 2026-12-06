@@ -613,7 +613,7 @@ async function viewHome(seq) {
     <h1>Digital Electronics practice</h1>
     <p class="sub">EEEN20050 final · Tue 8 Dec · 2 hours · 5 questions: 1 combinational + 4 sequential · no formula sheet</p>
     <div class="modes">
-      <a class="mode primary" href="#/drill/tutorial"><span class="ic">🎯</span><b>Exam drill</b><small>All ${tutCount} slide exercises and past-final questions, Lecture 2 → 25, then Final 2023</small></a>
+      <a class="mode primary" href="#/drill/tutorial"><span class="ic">🎯</span><b>Exam drill</b><small>All ${tutCount} slide exercises and past-final questions, Lecture 2 → 25, then Finals 2023, 2019, 2018</small></a>
       <a class="mode" href="#/repeat"><span class="ic">🔁</span><b>Repetition</b><small>${repHomeText()}</small></a>
       <a class="mode" href="#/drill/weak"><span class="ic">🩹</span><b>Weak spots</b><small>${weak ? weak + ' question' + (weak > 1 ? 's' : '') + ' you marked missed or partly' : 'Mark questions as you go, then redo the ones you missed'}</small></a>
       <a class="mode" href="#/drill/random"><span class="ic">🎲</span><b>Random 10</b><small>Mixed questions from every topic</small></a>
@@ -649,7 +649,7 @@ async function viewHome(seq) {
   app.append(ms);
   const ps = mocks.filter(m => m.paper);
   if (ps.length) {
-    const pp = h(`<section><h2>Past finals</h2><p class="sub">The real 2023 paper with full worked answers (no official answers exist). Same layout as your exam.</p><div class="modes"></div></section>`);
+    const pp = h(`<section><h2>Past finals</h2><p class="sub">The real 2018, 2019 and 2023 papers with full worked answers (no official answers exist). 2018 and 2019 have this year's 5-question layout.</p><div class="modes"></div></section>`);
     ps.forEach(m => pp.querySelector('.modes').append(mockCard(m, '🗂️')));
     app.append(pp);
   }

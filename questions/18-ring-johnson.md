@@ -71,6 +71,24 @@ From: §3, Rule 51
 
 ---
 
+### F2018-3a (Final 2018 Q3a)
+
+Use a 3-bit binary Johnson counter and external gates to design a modulo-6 BCD-code binary counter counting 0 to 5. Show the design procedure and give the circuit.
+
+<details><summary>Answer</summary>
+
+The slide 10 exercise, word for word. Johnson states 000, 100, 110, 111, 011, 001 → counts 0 to 5. 010, 101 = x.
+
+**Q₂ = A'C. Q₁ = AB. Q₀ = AB' + B'C + AC.**
+
+Circuit: D_A = C', D_B = A, D_C = B (reset to 000), plus the gates.
+
+From: §6
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

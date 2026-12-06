@@ -42,8 +42,8 @@ The exam is **5 questions: 1 combinational (such as multiplexers), 4 sequential*
 
 | Day | Do | Time | Done |
 |---|---|---|---|
-| Sun 6 Dec | Fix Mock 4. [Topic 11](notes/11-decoders-encoders.md) decoders (the other likely Q1). [Topic 17](notes/17-registers.md) and [Topic 18](notes/18-ring-johnson.md) end-of-topic tests. Then **[Mock Final 2](mock/final-2.md)** timed. Mark it. | 5 h | ☐ |
-| Mon 7 Dec | **[Mock Final 3](mock/final-3.md)** timed. Every **drawing checklist** once from memory (state diagram, ripple counter, waveforms, transition table). Retake the check-in. Read the learn-by-heart sheet. **Stop by 8 pm. Sleep.** | 4 h | ☐ |
+| Sun 6 Dec | **[Final 2019](papers/2019.md)**, timed 2 h, closed book. Mark it. Fix every lost mark. Then **[Final 2018](papers/2018.md)**, timed. Mark it. These two have this year's exact layout. | 6 h | ☐ |
+| Mon 7 Dec | **[Mock Final 4](mock/final-4.md)** Q3 to Q5 (if not done) and fix. Redo anything you lost in 2018 or 2019 cold, especially the **repeats**: hazard-free SOP/POS, ripple countdown, active-low decoders, static vs dynamic memory. Retake a check-in. Read the learn-by-heart sheet. **Stop by 8 pm. Sleep.** | 4 h | ☐ |
 | **Tue 8 Dec** | **Exam.** 2 hours. 5 questions: about 24 minutes each. Bring a calculator. | | |
 
 ---
@@ -56,4 +56,4 @@ Cut in this order (least exam value first):
 2. Mock Final 3.
 3. Topics 1, 3 and 5.
 
-**Never cut:** Topics 8, 9, 12 and 13 to 18, 21, 22, the 2023 paper and Mock 4. With 4 of 5 questions sequential, Topics 13 to 18 and 21 are the paper.
+**Never cut:** Topics 8, 9, 11, 12, 13 to 18, 21, 22, the 2018 and 2019 papers, and Mock 4. With 4 of 5 questions sequential, Topics 13 to 18 and 21 are the paper.

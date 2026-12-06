@@ -68,6 +68,44 @@ From: §6
 
 ---
 
+### F2018-2a (Final 2018 Q2a)
+
+Use 2-to-4 active-low decoders and external gates to implement F = x'y + xyz.
+
+<details><summary>Answer</summary>
+
+F = **Σm(2, 3, 7)**.
+
+Two 2-to-4 active-low decoders make a 3-to-8: y, z to both. Decoder 0 enabled by x (on when x = 0), decoder 1 by x' (on when x = 1).
+
+Active-low outputs are mᵢ', so NAND the ones needed:
+
+**F = NAND(D0 out 2, D0 out 3, D1 out 3)**
+
+From: §6, Rule 34
+
+</details>
+
+---
+
+### F2019-2a (Final 2019 Q2a)
+
+Use two 2-to-4 active-low decoders and external gates to implement F = (x + y)z' + xyz.
+
+<details><summary>Answer</summary>
+
+F = **Σm(2, 4, 6, 7)**.
+
+y, z to both decoders. Decoder 0 enabled when x = 0 (enable = x), decoder 1 when x = 1 (enable = x').
+
+**F = NAND(D0 out 2, D1 out 0, D1 out 2, D1 out 3)**
+
+From: §6, Rule 34
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ---

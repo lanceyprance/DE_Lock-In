@@ -8,13 +8,14 @@ Start at **[TOPICS.md](TOPICS.md)** (progress tracker). Day-by-day plan to the e
 
 - Everything to learn by heart (there's **no formula sheet**): **[formula-sheet.md](formula-sheet.md)**
 - Confusing bits I asked about: **[questions-asked.md](questions-asked.md)**
-- Past final: **[2023](papers/2023.md)**
+- Past finals: **[2019](papers/2019.md)** · **[2018](papers/2018.md)** (both 5 questions, like this year) · **[2023](papers/2023.md)**
 - Mock finals: **[Mock 1](mock/final-1.md)** · **[Mock 2](mock/final-2.md)** · **[Mock 3](mock/final-3.md)** · **[Mock 4](mock/final-4.md)** (this year's 5-question layout)
 
 ## The exam
 
 - **2 hours.** 30% of the module.
-- **This year: 5 questions. 1 on combinational logic (such as multiplexers), 4 on sequential logic** (from the lecturer). The 2023 paper had 4 questions of 25 marks.
+- **This year: 5 questions, 20 marks each. 1 on combinational logic (such as multiplexers), 4 on sequential logic** (from the lecturer). The 2018 and 2019 finals had the same 5-question layout. 2023 had 4.
+- **Repeated every year:** hazard-free design, a ripple count-down counter, a state machine detector in one circuit block. Active-low decoders and static vs dynamic memory in both 2018 and 2019.
 - Calculator allowed. **No formula sheet.**
 - The 2023 paper was:
   - Q1: a gate circuit → function, truth table, K-map, Σm / ΠM, two-level NAND.
@@ -65,7 +66,7 @@ Start at **[TOPICS.md](TOPICS.md)** (progress tracker). Day-by-day plan to the e
 ```
 notes/       one file per topic (1–23)
 questions/   end-of-topic tests
-papers/      the 2023 final with worked answers
+papers/      the 2018, 2019 and 2023 finals with worked answers
 mock/        four mock finals
 img/NN/      snippets: sN.png = slide N of that topic's lecture. img/papers/ = 2023 figures
 site/        the practice site (index.html at the root)

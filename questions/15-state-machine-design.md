@@ -165,6 +165,46 @@ From: §12, Rule 43, Rule 44
 
 ---
 
+### F2018-4 (Final 2018 Q4)
+
+(a) Explain Moore vs Mealy with diagrams. (b) Use T flip-flops to design a Moore machine that detects 101 (overlapping), output 1 only while the last bit is detected. Minimise flip-flops and gates.
+
+<details><summary>Answer</summary>
+
+**(a)** Moore: outputs from the state only, change on clock edges, written in the circle. Mealy: outputs from state and input, can change between edges, written on the arrow.
+
+**(b)** S0 = nothing (00), S1 = 1 (01), S2 = 10 (10), S3 = 101 (11, Z = 1).
+
+S0: 0 → S0, 1 → S1. S1: 0 → S2, 1 → S1. S2: 0 → S0, 1 → S3. S3: 0 → S2, 1 → S1.
+
+**T₀ = Q₀ ⊕ X. T₁ = Q₁'Q₀X' + Q₁Q₀'X' + Q₁Q₀X. Z = Q₁Q₀.**
+
+From: §9, Rule 44, Rule 45
+
+</details>
+
+---
+
+### F2019-3 (Final 2019 Q3)
+
+Moore machine, one circuit, detecting 010 (output 01) and 001 (output 11), overlapping, JK or T, minimum gates.
+
+<details><summary>Answer</summary>
+
+States: A nothing, B 0, C 01, D 00, E 010 (01), F 001 (11).
+
+A: 0 → B, 1 → A. B: 0 → D, 1 → C. C: 0 → E, 1 → A. D: 0 → D, 1 → F. E: 0 → D, 1 → C. F: 0 → E, 1 → A.
+
+6 states → 3 JK flip-flops. Codes A 000, B 001, C 110, D 111, E 011, F 010:
+
+**J_A = C, K_A = X + C'. J_B = C, K_B = XC'. J_C = X', K_C = X. Z₁ = A'BC', Z₀ = A'B.**
+
+From: §11, Rule 43, Rule 44
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

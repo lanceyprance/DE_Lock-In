@@ -250,5 +250,52 @@ check('T22 S2 0s', zeros(lambda a, b, c: int((a or not b) and (b or c)), 3), [0,
 check('T22 S2 hazard-free (on the 0s)', hazard_free_sop(zeros(lambda a, b, c: int((a or not b) and (b or c)), 3), 3), ['-00', '0-0', '01-'])
 check('T22 M4 hazard-free (on the 0s)', hazard_free_sop(zeros(lambda a, b, c: int((a or b) and (not a or c)), 3), 3), ['-00', '00-', '1-0'])
 
+# ------------------------------------------------------------------ Final 2018 and Final 2019
+print('--- Final 2018')
+f = lambda a, b, c, d: int((c and ((not a) or b or d)) or ((not a) and b and c) or (b and not c))
+m = mins_of(f, 4)
+check('2018 Q1 minterms', m, [2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15])
+check('2018 Q1 SOP', str(sop([A, B, C, D], m)), 'B | (C & D) | (C & ~A)')
+check('2018 Q1 NAND form', mins_of(lambda a, b, c, d: int(not ((not b) and not (c and d) and not ((not a) and c))), 4), m)
+check('2018 Q2a minterms', mins_of(lambda a, b, c: int((not a and b) or (a and b and c)), 3), [2, 3, 7])
+f = lambda a, b, c, d: int((a and not c and not d) or (a and b and not c) or (not c and d) or (not a and c and d))
+m = mins_of(f, 4); z = [i for i in range(16) if i not in m]
+check('2018 Q2b minterms', m, [1, 3, 5, 7, 8, 9, 12, 13])
+check('2018 Q2b hazard-free SOP', hazard_free_sop(m, 4), ['--01', '0--1', '1-0-'])
+check('2018 Q2b hazard-free POS (on the 0s)', hazard_free_sop(z, 4), ['--10', '0--0', '1-1-'])
+Q1t, Q0t = symbols('Q1 Q0')
+nx = {(0, 0): 0, (0, 1): 1, (1, 0): 2, (1, 1): 1, (2, 0): 0, (2, 1): 3, (3, 0): 2, (3, 1): 1}
+T1 = [s_ * 2 + x_ for (s_, x_), n_ in nx.items() if ((s_ ^ n_) >> 1) & 1]
+T0 = [s_ * 2 + x_ for (s_, x_), n_ in nx.items() if (s_ ^ n_) & 1]
+check('2018 Q4b T1', str(sop([Q1t, Q0t, X], T1)), '(Q0 & Q1 & X) | (Q0 & ~Q1 & ~X) | (Q1 & ~Q0 & ~X)')
+check('2018 Q4b T0', str(sop([Q1t, Q0t, X], T0)), '(Q0 & ~X) | (X & ~Q0)')
+Yf = lambda x_, y1, y2: f'{int((x_ and not y2) or (not x_ and y1))}{int(x_ or (not x_ and y1 and not y2))}'
+check('2018 Q5a rows 00, 01, 11, 10 (x = 0, 1)', [[Yf(x_, y1, y2) for x_ in (0, 1)] for y1, y2 in ((0, 0), (0, 1), (1, 1), (1, 0))],
+      [['00', '11'], ['00', '01'], ['10', '01'], ['11', '11']])
+
+print('--- Final 2019')
+f = lambda a, b, c, d: int((a and b) or (not a and not c and not d) or (a and b and not d) or (not a and not b and ((not c) or (not d))) or (not a and c and not d))
+m = mins_of(f, 4)
+check('2019 Q1 minterms', m, [0, 1, 2, 4, 6, 12, 13, 14, 15])
+check('2019 Q1 SOP', str(sop([A, B, C, D], m)), '(A & B) | (~A & ~D) | (~A & ~B & ~C)')
+check('2019 Q1 hazard-free', hazard_free_sop(m, 4), ['-1-0', '0--0', '000-', '11--'])
+check('2019 Q2a minterms', mins_of(lambda a, b, c: int(((a or b) and not c) or (a and b and c)), 3), [2, 4, 6, 7])
+outs = ([0, 2, 4, 6], [i for i in range(8) if i not in (0, 1, 4)], [i for i in range(8) if i not in (1, 5)], [0, 4, 6, 7])
+check('2019 Q4b ROM at 2 and 4', [''.join(str(int(i in o)) for o in outs) for i in (2, 4)], ['1110', '1011'])
+code19 = {'': 0, '0': 1, '01': 6, '00': 7, '010': 3, '001': 2}
+spec = {('', 0): '0', ('', 1): '', ('0', 0): '00', ('0', 1): '01', ('01', 0): '010', ('01', 1): '', ('00', 0): '00', ('00', 1): '001',
+        ('010', 0): '00', ('010', 1): '01', ('001', 0): '010', ('001', 1): ''}
+def step19(s_, x_):
+    a, b, c = (s_ >> 2) & 1, (s_ >> 1) & 1, s_ & 1
+    return (jk(a, c, x_ or not c) << 2) | (jk(b, c, x_ and not c) << 1) | jk(c, not x_, x_)
+check('2019 Q3 JK equations give every transition', all(step19(code19[s_], x_) == code19[n_] for (s_, x_), n_ in spec.items()), True)
+check('2019 Q3 unused 100, 101 (x = 0, 1)', [format(step19(u, x_), '03b') for u in (4, 5) for x_ in (0, 1)], ['001', '000', '111', '010'])
+st_, o_ = 0, []
+for x_ in [0, 1, 0, 0, 1, 0, 1, 0, 0, 1]:
+    st_ = step19(st_, x_); a, b, c = (st_ >> 2) & 1, (st_ >> 1) & 1, st_ & 1
+    o_.append(f'{int(b and not c and not a)}{int(b and not a)}')
+check('2019 Q3 outputs on 0100101001', o_, ['00', '00', '01', '00', '11', '01', '00', '01', '00', '11'])
+check('2019 Q5 TTL noise margins and fan-out', (round(2.4 - 2.0, 2), round(0.8 - 0.4, 2), min(16 / 1.6, 400 / 40)), (0.4, 0.4, 10.0))
+
 # ------------------------------------------------------------------ Mocks: imported from the mock check file
 exec(open(__file__.replace('check_numbers.py', 'check_mocks.py')).read())

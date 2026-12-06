@@ -63,6 +63,24 @@ From: §8
 
 ---
 
+### F2019-4a (Final 2019 Q4a, also 2018 Q5b)
+
+Explain the difference between static memory and dynamic memory.
+
+<details><summary>Answer</summary>
+
+**Static RAM:** a latch per bit (about 6 transistors). Keeps data while powered, no refresh, fast, big.
+
+**Dynamic RAM:** 1 transistor + 1 capacitor per bit. Charge leaks, so it needs **refresh**. About ¼ of the area, dense and cheap, slower.
+
+Both are volatile. (Asked in **both** 2018 and 2019.)
+
+From: §6
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

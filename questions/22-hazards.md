@@ -86,6 +86,40 @@ From: §6, Rule 57
 
 ---
 
+### F2018-2b (Final 2018 Q2b)
+
+F = AC'D' + ABC' + C'D + A'CD. (i) Find a minimised SOP with no static-1 hazards. (ii) Find a minimised POS with no static-0 hazards.
+
+<details><summary>Answer</summary>
+
+F = Σm(1, 3, 5, 7, 8, 9, 12, 13). Minimum SOP A'D + AC'.
+
+**(i)** Pairs 1–9 and 5–13 are in different groups. Add C'D: **F = A'D + AC' + C'D**
+
+**(ii)** Minimum POS (A + D)(A' + C'). Pairs 2–10 and 6–14 are in different terms. Add (C' + D): **F = (A + D)(A' + C')(C' + D)**
+
+From: Rule 57, Rule 58
+
+</details>
+
+---
+
+### F2019-1c (Final 2019 Q1c)
+
+F = AB + A'D' + A'B'C' (the simplified 2019 Q1 function). Can static hazards occur? If so, re-design to avoid them.
+
+<details><summary>Answer</summary>
+
+Cells 4–12 and 6–14 (A changes, B = 1, D = 0) are neighbouring 1s in different groups: **static-1 hazard**.
+
+Add BD': **F = AB + A'D' + A'B'C' + BD'**
+
+From: §6, Rule 57
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

@@ -53,6 +53,8 @@ There is **no formula sheet** in this exam. So learn all of this.
 - CMOS **NOR**: PMOS in **series** (top), NMOS in **parallel** (bottom).
 - Transmission gate: an NMOS and a PMOS side by side. N high, P low → closed. N low, P high → open.
 - Slide counts: XOR with transmission gates = **8**. D latch = **10**. 4-to-1 mux = **16**.
+- **Noise margin:** NM_H = V_OH(min) − V_IH(min), NM_L = V_IL(max) − V_OL(max). (2019 Q5a)
+- **Fan-out** = min(I_OL / I_IL, I_OH / I_IH). Standard TTL: 16 mA / 1.6 mA = 10. (2019 Q5b)
 
 **Memory hook:** "NAND: NMOS in series. NOR: NMOS in parallel. PMOS does the opposite."
 
@@ -236,6 +238,42 @@ A **4-to-1 mux** in **16** transistors: S₀ picks within each pair, S₁ picks 
 
 ---
 
+## 10. Noise margin and fan-out (Final 2019 Q5, not in this year's slides)
+
+These two came up in the 2019 final, but they aren't in this year's lectures. Learn the definitions and one example each, just in case.
+
+### 📐 Equation 60: noise margin
+
+$$NM_H = V_{OH(min)} - V_{IH(min)} \qquad NM_L = V_{IL(max)} - V_{OL(max)}$$
+
+| Symbol | Means |
+|---|---|
+| V_OH(min) | the lowest voltage a gate outputs for a 1 |
+| V_IH(min) | the lowest input voltage still read as a 1 |
+| V_IL(max) | the highest input voltage still read as a 0 |
+| V_OL(max) | the highest voltage a gate outputs for a 0 |
+
+**What it means:** how much noise a signal can pick up between one gate's output and the next gate's input, and still be read correctly.
+
+**Example (standard TTL):** V_OH(min) = 2.4 V, V_IH(min) = 2.0 V → NM_H = **0.4 V**. V_IL(max) = 0.8 V, V_OL(max) = 0.4 V → NM_L = **0.4 V**.
+
+<br>
+
+### 📐 Equation 61: fan-out
+
+$$\text{fan-out} = \min\left(\frac{I_{OL}}{I_{IL}},\ \frac{I_{OH}}{I_{IH}}\right)$$
+
+| Symbol | Means |
+|---|---|
+| I_OL, I_OH | the current one output can sink (low) or source (high) |
+| I_IL, I_IH | the current one input draws (low) or needs (high) |
+
+**What it means:** how many gate inputs one output can drive and still hold valid logic levels.
+
+**Example (standard TTL):** I_OL = 16 mA, I_IL = 1.6 mA → 10. I_OH = 400 µA, I_IH = 40 µA → 10. Fan-out = **10**. If the two ratios differ, take the **smaller** one.
+
+---
+
 ## Method: transistor logic questions
 
 | You're asked for | Use |
@@ -247,6 +285,7 @@ A **4-to-1 mux** in **16** transistors: S₀ picks within each pair, S₁ picks 
 | why CMOS | no static current: low power (§5) |
 | positive vs negative logic | §1 |
 | transmission gate | §8 |
+| noise margin, fan-out | §10, Equations 60 and 61 |
 
 ---
 

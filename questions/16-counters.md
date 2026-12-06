@@ -116,6 +116,38 @@ From: §8, Rule 47, Equation 48
 
 ---
 
+### F2018-3b (Final 2018 Q3b)
+
+Draw the logic diagram of a three-bit binary ripple countdown counter using D flip-flops.
+
+<details><summary>Answer</summary>
+
+Negative-edge D flip-flops, each **D = Q'**. FF0 clocked by CLK, FF1 by **Q₀'**, FF2 by **Q₁'**. Counts 0, 7, 6, ..., 1, 0.
+
+(Same as 2023 Q2a.)
+
+From: §8, Rule 47
+
+</details>
+
+---
+
+### F2019-2b (Final 2019 Q2b)
+
+Draw the logic diagram of a three-bit binary ripple countdown counter using JK flip-flops. Explain how it works.
+
+<details><summary>Answer</summary>
+
+Negative-edge JK flip-flops with **J = K = 1**. FF0 clocked by CLK, FF1 by **Q₀'**, FF2 by **Q₁'**.
+
+Each stage toggles when the one below goes 0 → 1 (its Q' falls): a borrow, so it counts **down**. Stages give f/2, f/4, f/8.
+
+From: §8, Rule 47
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

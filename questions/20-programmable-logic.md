@@ -52,6 +52,24 @@ From: Rule 54
 
 ---
 
+### F2019-4b (Final 2019 Q4b)
+
+Implement A = Σm(0, 2, 4, 6), B = ΠM(0, 1, 4), C = ΠM(1, 5), D = Σm(0, 4, 6, 7) with an 8 × 4 ROM. Give the contents at addresses 2 and 4.
+
+<details><summary>Answer</summary>
+
+Convert to Σm: B = Σm(2, 3, 5, 6, 7), C = Σm(0, 2, 3, 4, 6, 7).
+
+8 × 4 ROM = a 3 × 8 decoder + 4 OR gates. Connect line i to an OR gate when i is in its Σm.
+
+Address 2 → **1110**. Address 4 → **1011** (order A B C D).
+
+From: §1, Topic 19 §8
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

@@ -97,6 +97,27 @@ From: §9, Rule 55, Rule 56
 
 ---
 
+### F2018-5a (Final 2018 Q5a)
+
+Y₁ = xy₂' + x'y₁, Y₂ = x + x'y₁y₂', z = x + y₁. (i) Derive the transition table on a K-map. (ii) Obtain the flow table.
+
+<details><summary>Answer</summary>
+
+| y₁y₂ \ x | 0 | 1 |
+|---|---|---|
+| **00** | (00) | 11 |
+| **01** | 00 | (01) |
+| **11** | 10 | 01 |
+| **10** | 11 | 11 |
+
+Flow table (a = 00, b = 01, c = 11, d = 10; "next, z"): a: (a),0 | c,1. b: a,0 | (b),1. c: d,1 | b,1. d: c,1 | c,1.
+
+From: Rule 55, §4
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false

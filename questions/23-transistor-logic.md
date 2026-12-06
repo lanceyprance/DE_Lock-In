@@ -53,6 +53,38 @@ From: §9
 
 ---
 
+### F2019-5ab (Final 2019 Q5a, Q5b)
+
+Define noise margin. Define fan-out and show how it is calculated.
+
+<details><summary>Answer</summary>
+
+**Noise margin:** NM_H = V_OH(min) − V_IH(min), NM_L = V_IL(max) − V_OL(max). Standard TTL: **0.4 V** each.
+
+**Fan-out:** min(I_OL / I_IL, I_OH / I_IH). Standard TTL: 16 mA / 1.6 mA = 10, 400 µA / 40 µA = 10 → **10**.
+
+From: §10, Equation 60, Equation 61
+
+</details>
+
+---
+
+### F2019-5c (Final 2019 Q5c)
+
+Explain a transmission gate and build a two-input XOR from transmission gates.
+
+<details><summary>Answer</summary>
+
+An NMOS and a PMOS in parallel with complementary controls: a two-way switch. N = 1, P = 0 → closed.
+
+XOR: B controls two TGs. B = 0 → TG1 passes A. B = 1 → TG2 passes A'. **Y = A ⊕ B**, 8 transistors.
+
+From: §8, §9
+
+</details>
+
+---
+
 ## Part B: Exam-style questions
 
 ### M1: True or false
