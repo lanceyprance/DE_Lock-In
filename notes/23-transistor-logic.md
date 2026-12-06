@@ -53,8 +53,7 @@ There is **no formula sheet** in this exam. So learn all of this.
 - CMOS **NOR**: PMOS in **series** (top), NMOS in **parallel** (bottom).
 - Transmission gate: an NMOS and a PMOS side by side. N high, P low → closed. N low, P high → open.
 - Slide counts: XOR with transmission gates = **8**. D latch = **10**. 4-to-1 mux = **16**.
-- **Noise margin:** NM_H = V_OH(min) − V_IH(min), NM_L = V_IL(max) − V_OL(max). (2019 Q5a)
-- **Fan-out** = min(I_OL / I_IL, I_OH / I_IH). Standard TTL: 16 mA / 1.6 mA = 10. (2019 Q5b)
+- Noise margin and fan-out (§10) are **not in this year's slides: skip them.**
 
 **Memory hook:** "NAND: NMOS in series. NOR: NMOS in parallel. PMOS does the opposite."
 
@@ -240,7 +239,7 @@ A **4-to-1 mux** in **16** transistors: S₀ picks within each pair, S₁ picks 
 
 ## 10. Noise margin and fan-out (Final 2019 Q5, not in this year's slides)
 
-These two came up in the 2019 final, but they aren't in this year's lectures. Learn the definitions and one example each, just in case.
+**Skip this section.** These two came up in the 2019 final, but they aren't in this year's lectures. Kept here only for reference.
 
 ### 📐 Equation 60: noise margin
 
