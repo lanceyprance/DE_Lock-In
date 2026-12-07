@@ -105,13 +105,14 @@ The real papers, with my worked answers (there are no official answers). **2018 
 
 ## Mock finals
 
-Do these **after** the 2023 paper. Mocks 1 to 3 copy the 2023 layout (4 × 25 marks). **Mock 4 copies this year's layout (5 questions): do it first if you only have time for one.**
+Do these **after** the 2023 paper. Mocks 1 to 3 copy the 2023 layout (4 × 25 marks). **Mock 5 is the prediction: do it first if you only have time for one.** Mock 4 also copies this year's 5-question layout.
 
 | Mock | Done |
 |---|---|
 | [Mock Final 1](mock/final-1.md) | ☐ |
 | [Mock Final 2](mock/final-2.md) | ☐ |
 | [Mock Final 3](mock/final-3.md) | ☐ |
+| [Mock Final 5](mock/final-5.md) (the prediction: my best guess at this year's paper, built from every 2018, 2019 and 2023 repeat) | ☐ |
 | [Mock Final 4](mock/final-4.md) (this year's layout: 1 mux question + 4 sequential, 20 marks each) | ☐ |
 
 ## Skip / skim

@@ -1,4 +1,4 @@
-# Recompute every answer in mock/final-1.md, final-2.md, final-3.md.
+# Recompute every answer in mock/final-1.md to final-5.md.
 # Run through tools/check_numbers.py (it execs this file with its helpers loaded).
 
 cols = ((0, 0), (0, 1), (1, 1), (1, 0))
@@ -182,3 +182,57 @@ r = '1010'; sh = []
 for si in '011':
     r = si + r[:-1]; sh.append(r)
 check('M4 Q5c shift', sh, ['0101', '1010', '1101'])
+
+print('--- Mock 5 (prediction)')
+x5, y5, z5 = symbols('x y z')
+m = mins_of(lambda x, y, z: int((not x and not y) or (x and not z) or (not x and y and z)), 3)
+check('M5 Q1a minterms', m, [0, 1, 3, 4, 6])
+check('M5 Q1a maxterms', [i for i in range(8) if i not in m], [2, 5, 7])
+check('M5 Q1b SOP is 3 terms of 2 literals', len(str(sop([x5, y5, z5], m)).split('|')), 3)
+check('M5 Q1c mux inputs (x y select)', mux_inputs(m, 3), ['1', 'v', "v'", "v'"])
+check('M5 Q1d AND of maxterm outputs', mins_of(lambda x, y, z: int((x, y, z) not in [(0, 1, 0), (1, 0, 1), (1, 1, 1)]), 3), m)
+Q = [0, 0, 0]; seq = []
+for _ in range(9):
+    seq.append(Q[2] * 4 + Q[1] * 2 + Q[0])
+    o0 = Q[0]; Q[0] ^= 1
+    if o0 == 0 and Q[0] == 1:            # Q0 rose -> clocks FF1 (positive edge)
+        o1 = Q[1]; Q[1] ^= 1
+        if o1 == 0 and Q[1] == 1:
+            Q[2] ^= 1
+check('M5 Q2a positive-edge JK from Q counts down', seq, [0, 7, 6, 5, 4, 3, 2, 1, 0])
+m = mins_of(lambda a, b, c, d: int((not a and not d) or (b and d) or (a and c and d)), 4)
+check('M5 Q2b minterms', m, [0, 2, 4, 5, 6, 7, 11, 13, 15])
+check('M5 Q2b hazard-free SOP', hazard_free_sop(m, 4), ['-1-1', '0--0', '01--', '1-11'])
+check('M5 Q2b hazard-free POS (cubes of 0s)', hazard_free_sop([i for i in range(16) if i not in m], 4), ['-001', '00-1', '1--0', '100-'])
+spec5 = {'a': ('d', 'b'), 'b': ('d', 'c'), 'c': ('f', 'c'), 'd': ('d', 'e'), 'e': ('d', 'g'), 'f': ('d', 'e'), 'g': ('f', 'c')}
+code5 = {'a': 0, 'd': 1, 'e': 2, 'b': 3, 'f': 5, 'g': 6, 'c': 7}
+def step5m(s_, x_):
+    a, b, c = (s_ >> 2) & 1, (s_ >> 1) & 1, s_ & 1
+    ta = (a and not b) or (b and x_ and not a); tb = b ^ x_; tc = (a and not c) or (x_ and not b) or (not c and not x_)
+    return s_ ^ ((int(ta) << 2) | (int(tb) << 1) | int(tc))
+check('M5 Q3 T equations give every transition', all(step5m(code5[s_], x_) == code5[spec5[s_][x_]] for s_ in spec5 for x_ in (0, 1)), True)
+Xs = symbols('X')
+for nm, bit, want in (('T_A', 2, '(A & ~B) | (B & X & ~A)'), ('T_B', 1, '(B & ~X) | (X & ~B)'), ('T_C', 0, '(A & ~C) | (X & ~B) | (~C & ~X)')):
+    ones = [code5[s_] * 2 + x_ for s_ in spec5 for x_ in (0, 1) if ((code5[s_] ^ code5[spec5[s_][x_]]) >> bit) & 1]
+    check('M5 Q3 ' + nm, str(sop([A, B, C, Xs], ones, [8, 9])), want)
+check('M5 Q3 unused 100 (X = 0, 1)', [format(step5m(4, x_), '03b') for x_ in (0, 1)], ['001', '011'])
+st5, o5 = 0, []
+for x_ in [1, 1, 0, 1, 1, 1, 0, 0, 1, 1]:
+    st5 = step5m(st5, x_); a, b, c = (st5 >> 2) & 1, (st5 >> 1) & 1, st5 & 1
+    o5.append(f'{int(a and not b)}{int(a and not c)}')
+check('M5 Q3 outputs on 1101110011', o5, ['00', '00', '10', '00', '01', '00', '10', '00', '00', '01'])
+cyc5 = {0: 2, 2: 3, 3: 5, 5: 6, 6: 0}
+J5, K5 = jk_table(cyc5)
+check('M5 Q4a J, K', [(str(sop([A, B, C], J5[b][0], J5[b][1] + [1, 4, 7])), str(sop([A, B, C], K5[b][0], K5[b][1] + [1, 4, 7]))) for b in (2, 1, 0)],
+      [('C', '~C'), ('True', 'A | C'), ('B & ~A', '~B')])
+st4f = jk_step(lambda a, b, c: (c, not c, 1, a or c, (not a) and b, not b))
+check('M5 Q4a cycle', run(st4f, 0, 5), ['000', '010', '011', '101', '110', '000'])
+check('M5 Q4a unused 001, 100, 111', [format(st4f(s_), '03b') for s_ in (1, 4, 7)], ['110', '010', '101'])
+j3 = (0, 0, 0); js3 = []
+for _ in range(7):
+    js3.append(''.join(map(str, j3))); j3 = (1 - j3[2], j3[0], j3[1])
+check('M5 Q4b Johnson', js3, ['000', '100', '110', '111', '011', '001', '000'])
+dec = {'000': lambda a, b, c: not a and not c, '100': lambda a, b, c: a and not b, '110': lambda a, b, c: b and not c,
+       '111': lambda a, b, c: a and c, '011': lambda a, b, c: not a and b, '001': lambda a, b, c: not b and c}
+check('M5 Q4b each AND decodes one state', all(sum(bool(g(*map(int, s_))) for s_ in js3[:6]) == 1 and g(*map(int, k)) for k, g in dec.items()), True)
+check('M5 Q5 rows', async_rows(lambda y, a, b: (a and not b) or (not a and y) or (b and not y)), [[0, 1, 1, 1], [1, 1, 0, 1]])

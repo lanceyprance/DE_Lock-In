@@ -43,7 +43,7 @@ The exam is **5 questions: 1 combinational (such as multiplexers), 4 sequential*
 | Day | Do | Time | Done |
 |---|---|---|---|
 | Sun 6 Dec | **[Final 2019](papers/2019.md)**, timed 2 h, closed book. Mark it. Fix every lost mark. Then **[Final 2018](papers/2018.md)**, timed. Mark it. These two have this year's exact layout. | 6 h | ☐ |
-| Mon 7 Dec | **[Mock Final 4](mock/final-4.md)** Q3 to Q5 (if not done) and fix. Redo anything you lost in 2018 or 2019 cold, especially the **repeats**: hazard-free SOP/POS, ripple countdown, active-low decoders, static vs dynamic memory. Retake a check-in. Read the learn-by-heart sheet. **Stop by 8 pm. Sleep.** | 4 h | ☐ |
+| Mon 7 Dec | **[Mock Final 5: the prediction](mock/final-5.md)**, timed 2 h, closed book. Mark it. Then **[Mock Final 4](mock/final-4.md)** Q3 to Q5 (if not done) and fix. Redo anything you lost in 2018 or 2019 cold, especially the **repeats**: hazard-free SOP/POS, ripple countdown, active-low decoders, static vs dynamic memory. Retake a check-in. Read the learn-by-heart sheet. **Stop by 8 pm. Sleep.** | 4 h | ☐ |
 | **Tue 8 Dec** | **Exam.** 2 hours. 5 questions: about 24 minutes each. Bring a calculator. | | |
 
 ---
