@@ -9,7 +9,7 @@ Start at **[TOPICS.md](TOPICS.md)** (progress tracker). Day-by-day plan to the e
 - Everything to learn by heart (there's **no formula sheet**): **[formula-sheet.md](formula-sheet.md)**
 - Confusing bits I asked about: **[questions-asked.md](questions-asked.md)**
 - Past finals: **[2019](papers/2019.md)** · **[2018](papers/2018.md)** (both 5 questions, like this year) · **[2023](papers/2023.md)**
-- Mock finals: **[Mock 1](mock/final-1.md)** · **[Mock 2](mock/final-2.md)** · **[Mock 3](mock/final-3.md)** · **[Mock 4](mock/final-4.md)** (this year's 5-question layout) · **[Mock 5: the prediction](mock/final-5.md)** (my best guess at this year's paper)
+- Mock finals: **[Mock 1](mock/final-1.md)** · **[Mock 2](mock/final-2.md)** · **[Mock 3](mock/final-3.md)** · **[Mock 4](mock/final-4.md)** (this year's 5-question layout) · **[Mock 5: the prediction](mock/final-5.md)** (my best guess at this year's paper) · **[Mock 6: the other prediction](mock/final-6.md)**
 
 ## The exam
 
@@ -67,7 +67,7 @@ Start at **[TOPICS.md](TOPICS.md)** (progress tracker). Day-by-day plan to the e
 notes/       one file per topic (1–23)
 questions/   end-of-topic tests
 papers/      the 2018, 2019 and 2023 finals with worked answers
-mock/        five mock finals (Mock 5 = the prediction)
+mock/        six mock finals (Mocks 5 and 6 = the predictions)
 img/NN/      snippets: sN.png = slide N of that topic's lecture. img/papers/ = 2023 figures
 site/        the practice site (index.html at the root)
 tools/       scripts that cut the snippets and check the answers and the site

@@ -112,6 +112,7 @@ Do these **after** the 2023 paper. Mocks 1 to 3 copy the 2023 layout (4 × 25 ma
 | [Mock Final 1](mock/final-1.md) | ☐ |
 | [Mock Final 2](mock/final-2.md) | ☐ |
 | [Mock Final 3](mock/final-3.md) | ☐ |
+| [Mock Final 6](mock/final-6.md) (the other prediction: the other version of every repeat) | ☐ |
 | [Mock Final 5](mock/final-5.md) (the prediction: my best guess at this year's paper, built from every 2018, 2019 and 2023 repeat) | ☐ |
 | [Mock Final 4](mock/final-4.md) (this year's layout: 1 mux question + 4 sequential, 20 marks each) | ☐ |
 

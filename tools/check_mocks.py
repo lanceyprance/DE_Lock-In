@@ -1,4 +1,4 @@
-# Recompute every answer in mock/final-1.md to final-5.md.
+# Recompute every answer in mock/final-1.md to final-6.md.
 # Run through tools/check_numbers.py (it execs this file with its helpers loaded).
 
 cols = ((0, 0), (0, 1), (1, 1), (1, 0))
@@ -236,3 +236,39 @@ dec = {'000': lambda a, b, c: not a and not c, '100': lambda a, b, c: a and not 
        '111': lambda a, b, c: a and c, '011': lambda a, b, c: not a and b, '001': lambda a, b, c: not b and c}
 check('M5 Q4b each AND decodes one state', all(sum(bool(g(*map(int, s_))) for s_ in js3[:6]) == 1 and g(*map(int, k)) for k, g in dec.items()), True)
 check('M5 Q5 rows', async_rows(lambda y, a, b: (a and not b) or (not a and y) or (b and not y)), [[0, 1, 1, 1], [1, 1, 0, 1]])
+
+print('--- Mock 6 (the other prediction)')
+F6 = [0, 2, 3, 7, 8, 10, 11, 15]
+check('M6 Q1a SOP', str(sop([A, B, C, D], F6)), '(C & D) | (~B & ~D)')
+check('M6 Q1a POS', str(pos([A, B, C, D], F6)), '(C | ~D) & (D | ~B)')
+check('M6 Q1b 8-to-1 inputs', mux_inputs(F6, 4), ["v'", '1', '0', 'v', "v'", '1', '0', 'v'])
+check('M6 Q1c 4-to-1 rows (C + D\', CD)', [[int(4 * r + k in F6) for k in range(4)] for r in range(4)],
+      [[int(c or not d) for c, d in ((0, 0), (0, 1), (1, 0), (1, 1))], [int(c and d) for c, d in ((0, 0), (0, 1), (1, 0), (1, 1))]] * 2)
+Q = [0, 0, 0]; seq = []
+for _ in range(9):
+    seq.append(Q[2] * 4 + Q[1] * 2 + Q[0])
+    o0 = Q[0]; Q[0] ^= 1
+    if (1 - o0) == 1 and (1 - Q[0]) == 0:   # Q0' fell -> negative edge clocks FF1
+        o1 = Q[1]; Q[1] ^= 1
+        if (1 - o1) == 1 and (1 - Q[1]) == 0:
+            Q[2] ^= 1
+check('M6 Q2a negative-edge D from Q\' counts down', seq, [0, 7, 6, 5, 4, 3, 2, 1, 0])
+G6 = mins_of(lambda a, b, c, d: int((not a and not c and d) or (b and c) or (a and not b and not d)), 4)
+check('M6 Q2b minterms', G6, [1, 5, 6, 7, 8, 10, 14, 15])
+check('M6 Q2b hazard-free SOP', hazard_free_sop(G6, 4), ['-11-', '0-01', '01-1', '1-10', '10-0'])
+nx6 = {0: (0, 1), 1: (2, 1), 2: (0, 3), 3: (2, 1)}
+def m6step(s_, x_):
+    q1, q0 = s_ >> 1, s_ & 1
+    return (jk(q1, q0 and not x_, (q0 and x_) or (not q0 and not x_)) << 1) | jk(q0, x_, not x_)
+check('M6 Q3 JK equations give every transition', all(m6step(s_, x_) == nx6[s_][x_] for s_ in nx6 for x_ in (0, 1)), True)
+s6, z6 = 0, []
+for x_ in [1, 0, 1, 1, 0, 1, 1]:
+    z6.append(int(x_ and s6 == 3)); s6 = m6step(s6, x_)
+check('M6 Q3 output on 1011011', z6, [0, 0, 0, 1, 0, 0, 1])
+nx4m = {0: 1, 1: 3, 3: 2, 2: 6, 6: 0, 4: 7, 7: 5, 5: 4}
+check('M6 Q4 T', [str(sop([A, B, C], [s_ for s_ in nx4m if ((s_ ^ nx4m[s_]) >> b) & 1])) for b in (2, 1, 0)],
+      ['B & ~C', '(A & B) | (A & ~C) | (C & ~A & ~B)', '(A & ~B) | (~B & ~C) | (B & C & ~A)'])
+Y6 = lambda x_, y1, y2: f'{int((x_ and y2) or (not x_ and y1))}{int(x_ or (y1 and not y2))}'
+check('M6 Q5 transition table (rows 00 01 11 10, x = 0, 1)', [[Y6(x_, int(r[0]), int(r[1])) for x_ in (0, 1)] for r in ('00', '01', '11', '10')],
+      [['00', '01'], ['00', '11'], ['10', '11'], ['11', '01']])
+check('M6 Q5b sum and carry', (mins_of(lambda x, y, z: x ^ y ^ z, 3), mins_of(lambda x, y, z: int(x + y + z >= 2), 3)), ([1, 2, 4, 7], [3, 5, 6, 7]))
